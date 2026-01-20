@@ -15,7 +15,7 @@ class _HomePageState extends State<HomePage> {
     ["Do Exercise", false],
   ];
 
-  void checkBoxChanged(bool? value,int index){
+  void checkBoxChanged(bool? value, int index) {
     setState(() {
       toDoList[index][1] = !toDoList[index][1];
     });
@@ -33,9 +33,8 @@ class _HomePageState extends State<HomePage> {
         itemCount: toDoList.length,
         itemBuilder: (context, index) {
           return ToDoTile(
-              taskName: toDoList[index][0],
-              taskCompleted: toDoList[index][1],
-              onChanged: (value) => checkBoxChanged(value,index)
+            taskName: toDoList[index][0],
+            taskCompleted: toDoList[index][1],
           );
         },
       ),

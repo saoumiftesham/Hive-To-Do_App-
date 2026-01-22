@@ -15,13 +15,32 @@ class ToDoTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
+      padding: EdgeInsets.only(left: 25, right: 25, top: 25),
       child: Container(
         padding: EdgeInsets.all(25),
+        decoration: BoxDecoration(
+          color: Colors.yellow,
+          borderRadius: BorderRadius.circular(12),
+        ),
         child: Row(
           children: [
             //checkbox
-            //task name
+            Checkbox(
+              value: taskCompleted,
+              onChanged: onChanged,
+              activeColor: Colors.black,
             ),
+            //task name
+            Text(
+              taskName,
+              style: TextStyle(
+                decoration:
+                    taskCompleted
+                        ? TextDecoration.lineThrough
+                        : TextDecoration.none,
+              ),
+            ),
+          ],
         ),
       ),
     );
